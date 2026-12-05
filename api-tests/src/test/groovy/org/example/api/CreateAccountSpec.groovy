@@ -37,4 +37,15 @@ class CreateAccountSpec extends BaseApiSpec {
         'баланс не передан'       | [owner: 'Alice']
         'три знака после запятой' | [owner: 'Alice', balance: 10.001]
     }
+    def "TC-API-003: Начальный баланс ноль допустим"() {
+        when:
+        def response  =  AccountApi.create(owner:"Alice", balance: 0)
+        def body = Json.parse(response)
+        then:
+        response.statusCode()==201
+        body.id != null
+        body.balance == 0
+        and: 'запись в БД совпадает с ответом'
+        def row = sql.firstRow('select balance from accounts where id = ?', [body.id]).balance==0
+    }
 }

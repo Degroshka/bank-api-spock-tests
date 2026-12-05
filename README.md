@@ -48,7 +48,7 @@ Java 17+, Maven 3.9+, Docker. Groovy 4.0, Spock 2.4, REST Assured 5.5, Spring Bo
 
 - [x] JUnit 5: unit-тесты, тест-кейсы, баг-репорты (репозиторий `junit-bankaccount-tests`)
 - [x] Spock: перенос тестов `BankAccount` (`spock-basics`)
-- [ ] Ручное тестирование сервиса по `docs/checklist.md`
+- [x] Ручное тестирование сервиса по `docs/checklist.md`
 - [ ] API-тесты по `docs/api-test-cases.md`
 - [ ] Баг-репорты по найденным дефектам
 - [ ] CI на GitHub Actions
