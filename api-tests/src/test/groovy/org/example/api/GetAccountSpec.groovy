@@ -1,5 +1,7 @@
 package org.example.api
 
+import spock.lang.PendingFeature
+
 class GetAccountSpec extends BaseApiSpec {
     def "TC-API-005: получение существующего счёта"() {
         given:
@@ -20,4 +22,20 @@ class GetAccountSpec extends BaseApiSpec {
         row.owner == body.owner
         row.balance == body.balance
     }
+    @PendingFeature(reason = "BUG-004: не возвращает 404 при запросе аккаунта с несуществующим id")
+    def "TC-API-006: Счёта не существует"() {
+        when:
+        def response = AccountApi.get(999999)
+        then:
+        response.statusCode() == 404
+        Json.parse(response).code == 'ACCOUNT_NOT_FOUND'
+    }
+    def "TC-API-007: Идентификатор не число"() {
+        when:
+        def response = AccountApi.get('abc')
+        then:
+        response.statusCode() == 400
+        Json.parse(response).code == 'INVALID_REQUEST'
+    }
+
 }
